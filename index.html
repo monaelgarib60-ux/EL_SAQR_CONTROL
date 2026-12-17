@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>الصقر المشاكس | لوحة التحكم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🦅 الصقر المشاكس</h1>
+    <span>لوحة التحكم</span>
+  </header>
+
+  <main class="container">
+    <section id="loginSection" class="panel">
+      <h2>تسجيل الدخول</h2>
+      <p>سجّل الدخول إلى لوحة إدارة القوالب.</p>
+
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="البريد الإلكتروني" required>
+        <input id="password" type="password" placeholder="كلمة المرور" required>
+        <button type="submit">دخول</button>
+      </form>
+      <p id="loginMessage"></p>
+    </section>
+
+    <section id="dashboard" class="panel" hidden>
+      <h2>الرئيسية</h2>
+      <p>مرحبًا بك في لوحة إدارة الصقر المشاكس.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="templateCount">0</strong>
+          <span>القوالب</span>
+        </div>
+      </div>
+
+      <h3>إدارة القوالب</h3>
+      <form id="templateForm">
+        <input id="templateName" type="text" placeholder="اسم القالب" required>
+        <textarea id="templateDescription" placeholder="وصف القالب"></textarea>
+        <input id="templateFile" type="file" accept="video/*" required>
+        <button type="submit">إضافة قالب</button>
+      </form>
+
+      <div id="templatesList"></div>
+      <button id="logoutButton" type="button" class="secondary">
+        تسجيل الخروج
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
