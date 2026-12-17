@@ -5,7 +5,7 @@ const SUPABASE_URL =
   "https://qcczeluesgniqwomkjyz.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "ضع_المفتاح_العام_هنا";
+  "sb_publishable_pbhFomKbKxGDkjjr-h1tTg_TGFj80Jj";
 
 export const supabase = createClient(
   SUPABASE_URL,
