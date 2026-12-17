@@ -1,39 +1,44 @@
-
 import { createClient } from
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL = "ضع_رابط_مشروع_Supabase";
-const SUPABASE_ANON_KEY = "ضع_المفتاح_العام_هنا";
+const SUPABASE_URL =
+"https://qcczeluesgniqwomkjyz.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_pbhFomKbKxGDkjjr-h1tTg_TGFj80Jj";
 
 const supabase = createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_KEY
 );
 
-const list = document.getElementById("templatesList");
+const container = document.getElementById("templates");
 
 async function loadTemplates() {
-  list.textContent = "جارٍ تحميل القوالب...";
+  if (!container) return;
+
+  container.innerHTML = "<p>جاري تحميل القوالب...</p>";
 
   const { data, error } = await supabase
     .from("templates")
-    .select("id, name, description, video_url")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "تعذر تحميل القوالب. تأكد من إعداد قاعدة البيانات.";
+    container.innerHTML = "<p>تعذر تحميل القوالب.</p>";
+    console.error(error);
     return;
   }
 
-  list.innerHTML = "";
-
-  if (!data.length) {
-    list.textContent = "لا توجد قوالب حاليًا.";
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>لا توجد قوالب حتى الآن.</p>";
     return;
   }
+
+  container.innerHTML = "";
 
   data.forEach((template) => {
-    const card = document.createElement("article");
+    const card = document.createElement("div");
     card.className = "template-card";
 
     const title = document.createElement("h3");
@@ -45,11 +50,11 @@ async function loadTemplates() {
     const video = document.createElement("video");
     video.src = template.video_url;
     video.controls = true;
-    video.preload = "metadata";
     video.playsInline = true;
+    video.preload = "metadata";
 
     card.append(title, description, video);
-    list.appendChild(card);
+    container.appendChild(card);
   });
 }
 
